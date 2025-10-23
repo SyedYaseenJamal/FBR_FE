@@ -1,0 +1,9 @@
+<div class="auth-wrapper" [class.active]="showRegister">
+  <div class="form-container login-container">
+    <app-login (switchMode)="toggleMode()"></app-login>
+  </div>
+
+  <div class="form-container register-container">
+    <app-register (switchMode)="toggleMode()"></app-register>
+  </div>
+</div>

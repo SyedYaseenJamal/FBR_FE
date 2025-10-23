@@ -1,0 +1,45 @@
+.auth-wrapper {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-container {
+  position: absolute;
+  width: 380px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  transition: all 0.6s ease-in-out;
+}
+
+/* login visible initially */
+.login-container {
+  left: 0;
+  z-index: 2;
+  opacity: 1;
+}
+
+/* register hidden initially */
+.register-container {
+  left: 100%;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* when toggled */
+.auth-wrapper.active .login-container {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.auth-wrapper.active .register-container {
+  transform: translateX(-100%);
+  opacity: 1;
+  z-index: 2;
+}

@@ -1,0 +1,96 @@
+.auth-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #3cb878, #2ca65c);
+}
+
+.auth-box {
+  background: #fff;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.portal-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2ca65c;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.auth-box h2 {
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  font-size: 14px;
+  color: #555;
+}
+
+.remember-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2ca65c; /* nice green color for checkbox */
+  margin: 0;
+  cursor: pointer;
+}
+
+.remember-row label {
+  cursor: pointer;
+  user-select: none;
+}
+
+
+.auth-box button {
+  width: 100%;
+  padding: 10px;
+  background: #2ca65c;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.auth-box button:hover {
+  background: #249653;
+}
+
+.switch-text {
+  margin-top: 1rem;
+  font-size: 14px;
+}
+
+.switch-text a {
+  color: #2ca65c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
