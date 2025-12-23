@@ -1,0 +1,22 @@
+<div *ngIf="isOpen" class="overlay" (click)="onClose()"></div>
+
+<aside [class.open]="isOpen" class="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">Menu</span>
+    <button (click)="onClose()" class="close-button">
+      ✕
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button
+    *ngFor="let item of menuItems"
+    class="menu-item"
+    routerLink="{{ item.route }}"
+    routerLinkActive="active"
+    (click)="onClose()">
+    <img [src]="item.icon" class="menu-icon" alt="{{ item.label }}">
+    <span class="menu-label">{{ item.label }}</span>
+</button>
+  </nav>
+</aside>

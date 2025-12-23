@@ -1,0 +1,76 @@
+<div class="support-container">
+  <header class="page-header">
+    <h1>Support & Help Center</h1>
+    <p class="subtitle">Find answers to your questions and get assistance with your invoicing needs</p>
+  </header>
+
+  <section class="quick-help-section">
+    <h2>Quick Help</h2>
+    <div class="help-cards-grid">
+      <div class="help-card" (click)="selectCard(0)">
+        <div class="card-icon">📄</div>
+        <h3>Invoice Issues</h3>
+        <p>Get help with creating, editing, or downloading invoices</p>
+      </div>
+
+      <div class="help-card" (click)="selectCard(1)">
+        <div class="card-icon">🧾</div>
+        <h3>Seller Registration</h3>
+        <p>Learn how to register and verify your seller account</p>
+      </div>
+
+      <div class="help-card" (click)="selectCard(2)">
+        <div class="card-icon">🔐</div>
+        <h3>Login & Access</h3>
+        <p>Resolve login issues and password reset problems</p>
+      </div>
+
+      <div class="help-card" (click)="selectCard(3)">
+        <div class="card-icon">⚙️</div>
+        <h3>Technical Support</h3>
+        <p>Report bugs and get technical assistance</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item" *ngFor="let faq of faqs; let i = index">
+        <div class="faq-question" (click)="toggleFaq(i)">
+          <span>{{ faq.question }}</span>
+          <span class="faq-icon">{{ faq.isOpen ? '−' : '+' }}</span>
+        </div>
+        <div class="faq-answer" [class.open]="faq.isOpen">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <h2>Contact Support</h2>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h3>Email Support</h3>
+        <p class="contact-detail">support&#64;yourbusiness.com</p>
+        <p class="contact-note">Response within 24 hours</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>Phone Support</h3>
+        <p class="contact-detail">+1 (800) 123-4567</p>
+        <p class="contact-note">Mon-Fri, 9:00 AM - 6:00 PM EST</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">🕐</div>
+        <h3>Working Hours</h3>
+        <p class="contact-detail">Monday - Friday</p>
+        <p class="contact-note">9:00 AM - 6:00 PM (EST)</p>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,33 @@
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-title">FBR Digital Invoicing</span>
+  </div>
+
+  <div class="topbar-right">
+    <div class="user-section">
+      <button
+        class="user-button"
+        (click)="toggleDropdown()"
+        [class.active]="isDropdownOpen"
+        aria-label="User menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+
+      <div class="dropdown" [class.open]="isDropdownOpen" *ngIf="userEmail">
+        <div class="dropdown-header">
+          <div class="greeting">Hello,</div>
+        </div>
+        <div class="dropdown-body">
+          <div class="info-row">
+            <span class="label">Email:</span>
+            <span class="value">{{ userEmail }}</span>
+          </div>
+          <button class="logout-btn" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

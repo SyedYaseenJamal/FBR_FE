@@ -1,0 +1,71 @@
+<div class="dashboard">
+  <div class="dashboard-content">
+    <div class="header-section">
+      <div class="header-card">
+        <h1 class="header-title">SMART DIGITAL</h1>
+        <p class="header-subtitle">INVOICING SOFTWARE</p>
+      </div>
+      <div class="header-gradient"></div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h2 class="card-title">Monthly Sales Comparison</h2>
+        <div class="sales-info">
+          <p class="sales-label">Monthly Sales Comparison</p>
+          <p class="sales-value">1,250,000</p>
+        </div>
+        <div class="chart-container">
+          <div class="bar-chart">
+            <div class="bar-group" *ngFor="let data of salesData">
+              <div class="bar-wrapper">
+                <div class="bar" [style.height]="getBarHeight(data.sales)"></div>
+              </div>
+              <span class="bar-label">{{ data.month }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Top 5 Products</h2>
+          <span class="page-indicator">1/2</span>
+        </div>
+        <div class="product-list">
+          <div class="product-item" *ngFor="let product of topProducts; let i = index">
+            <div class="product-row">
+              <p class="product-header">Product</p>
+              <p class="product-header">Value</p>
+            </div>
+            <div class="product-row">
+              <p class="product-name">{{ product.name }}</p>
+              <p class="product-value">{{ product.value }}</p>
+            </div>
+            <hr *ngIf="i < topProducts.length - 1" class="product-divider">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Top 5 Buyers</h2>
+          <span class="page-indicator">1/2</span>
+        </div>
+        <div class="product-list">
+          <div class="product-item" *ngFor="let buyer of topBuyers; let i = index">
+            <div class="product-row">
+              <p class="product-header">Product</p>
+              <p class="product-header">Value</p>
+            </div>
+            <div class="product-row">
+              <p class="buyer-name">{{ buyer.name }}</p>
+              <p class="product-value">{{ buyer.value }}</p>
+            </div>
+            <hr *ngIf="i < topBuyers.length - 1" class="product-divider">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

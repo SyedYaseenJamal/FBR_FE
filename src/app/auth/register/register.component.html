@@ -3,14 +3,64 @@
     <h1 class="portal-title">FBR Portal</h1>
     <h2>Create Account</h2>
 
-    <input type="text" placeholder="Username" />
-    <input type="email" placeholder="Email" />
-    <input type="password" placeholder="Password" />
-
-    <button>Register</button>
-
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <input type="text" formControlName="name" placeholder="Name">
+    <input type="email" formControlName="email" placeholder="Email">
+    <input type="password" formControlName="password" placeholder="Password">
+    <button type="submit">Register</button>
+    <p class="error">{{ errorMessage }}</p>
+  </form>
     <p class="switch-text">
-      Already have an account? <a routerLink="/auth/login">Login</a>
+      Already have an account? <a routerLink="/login">Login</a>
     </p>
   </div>
 </div>
+<div class="modal-overlay" *ngIf="showError">
+    <div class="modal-backdrop" (click)="handleClose()"></div>
+
+    <div class="modal-content">
+      <div class="modal-header-bar"></div>
+
+      <button class="modal-close-btn" (click)="handleClose()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-body">
+        <div class="modal-icon-container">
+          <div class="modal-icon-badge">
+            <svg class="modal-icon" viewBox="0 0 24 24">
+              <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0
+              2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333
+              -3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+        </div>
+        <h2 class="modal-title">User Already Exists</h2>
+
+        <p class="modal-description">
+          This email is already registered. Please login instead.
+        </p>
+
+        <button class="modal-register-btn" (click)="goToLogin()">
+          Go to Login
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="toast-overlay" *ngIf="showtoaster" >
+  <div class="toast-container">
+    <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <div class="toast-content">
+      <p class="toast-title">Account created successfully!</p>
+      <p class="toast-subtitle">Redirecting to login...</p>
+    </div>
+  </div>
+</div>
+

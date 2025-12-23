@@ -1,0 +1,210 @@
+.dashboard {
+  flex: 1;
+  overflow: auto;
+  background-color: #ffffff;
+}
+
+.dashboard-content {
+  padding: 2rem;
+}
+
+.header-section {
+  margin-bottom: 2rem;
+}
+
+.header-card {
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  border: none;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.header-subtitle {
+  font-size: 0.875rem;
+}
+
+.header-gradient {
+  height: 0.5rem;
+  background: linear-gradient(to right, #0d9488, #14b8a6);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+  padding: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #333333;
+}
+
+.page-indicator {
+  font-size: 0.75rem;
+  color: #999999;
+}
+
+.sales-info {
+  margin-bottom: 1rem;
+}
+
+.sales-label {
+  font-size: 0.875rem;
+  color: #999999;
+  margin-bottom: 0.25rem;
+}
+
+.sales-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333333;
+}
+
+.chart-container {
+  height: 200px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 100%;
+  padding: 1rem 0;
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.bar-wrapper {
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  width: 60%;
+}
+
+.bar {
+  width: 100%;
+  background-color: #0d9488;
+  border-radius: 0.25rem 0.25rem 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-label {
+  font-size: 0.75rem;
+  color: #999999;
+  margin-top: 0.5rem;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.product-header {
+  font-size: 0.75rem;
+  color: #999999;
+}
+
+.product-row:last-child {
+  margin-bottom: 0;
+}
+
+.product-name {
+  font-size: 0.75rem;
+  color: #333333;
+  flex: 1;
+  padding-right: 1rem;
+  line-height: 1.5;
+}
+
+.buyer-name {
+  font-size: 0.75rem;
+  color: #333333;
+}
+
+.product-value {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #333333;
+}
+
+.product-divider {
+  margin: 0.75rem 0;
+  border: none;
+  border-top: 1px solid #f0f0f0;
+}
+
+.footer-icon {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.icon-wrapper {
+  width: 4rem;
+  height: 4rem;
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dollar-sign {
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.footer-text {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #999999;
+}
+
+@media (min-width: 1280px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

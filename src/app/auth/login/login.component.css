@@ -52,7 +52,7 @@
 .remember-row input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: #2ca65c; /* nice green color for checkbox */
+  accent-color: #2ca65c;
   margin: 0;
   cursor: pointer;
 }
@@ -94,3 +94,155 @@
 .switch-text a:hover {
   text-decoration: underline;
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  transition: opacity 200ms;
+}
+
+.modal-content {
+  position: relative;
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  max-width: 28rem;
+  width: 100%;
+  transform: scale(1);
+  transition: all 200ms;
+  animation: scaleIn 200ms ease-out;
+}
+
+.modal-header-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.375rem;
+  background: linear-gradient(
+    to right,
+    rgb(94, 234, 212),
+    rgb(16, 185, 129),
+    rgb(34, 211, 238)
+  );
+  border-radius: 1rem 1rem 0 0;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: rgb(156, 163, 175);
+  transition: color 200ms;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.modal-close-btn:hover {
+  color: rgb(75, 85, 99);
+}
+
+.modal-body {
+  padding: 2rem;
+  padding-top: 2.5rem;
+}
+
+.modal-icon-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-icon-badge {
+  width: 4rem;
+  height: 4rem;
+  background: linear-gradient(
+    135deg,
+    rgb(94, 234, 212),
+    rgb(16, 185, 129)
+  );
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.modal-icon {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: white;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  color: rgb(31, 41, 55);
+  margin-bottom: 0.75rem;
+}
+
+.modal-description {
+  text-align: center;
+  color: rgb(75, 85, 99);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.modal-register-btn {
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    rgb(20, 184, 166),
+    rgb(16, 185, 129)
+  );
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 200ms;
+}
+
+.modal-register-btn:hover {
+  background: linear-gradient(
+    to right,
+    rgb(13, 148, 136),
+    rgb(5, 150, 105)
+  );
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+

@@ -3,18 +3,59 @@
     <h1 class="portal-title">FBR Portal</h1>
     <h2>Sign In</h2>
 
-    <input type="email" placeholder="Email" />
-    <input type="password" placeholder="Password" />
-
-    <div class="remember-row">
-    <label for="remember">Remember me</label>
-      <input type="checkbox" id="remember" />
-    </div>
-
-    <button>Sign In</button>
+    <form [formGroup] = "loginForm"  (ngSubmit)="onSubmit()">
+      <input type="email" formControlName="email" placeholder="Email">
+      <input type="password" formControlName="password" placeholder="Password">
+      <button type="submit">Login</button>
+      <p class="error">{{ errorMessage }}</p>
+      <div class="remember-row">
+        <label for="remember">Remember me</label>
+        <input type="checkbox" id="remember" />
+      </div>
+    </form>
 
     <p class="switch-text">
-      Don’t have an account? <a routerLink="/auth/register">Register</a>
+      Don’t have an account?
+      <a routerLink="/register">Register</a>
     </p>
   </div>
+  <div class="modal-overlay" *ngIf="showError">
+  <div class="modal-backdrop" (click)="handleClose()"></div>
+
+  <div class="modal-content">
+    <div class="modal-header-bar"></div>
+
+    <button (click)="handleClose()" class="modal-close-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="modal-body">
+      <div class="modal-icon-container">
+        <div class="modal-icon-badge">
+          <svg class="modal-icon" viewBox="0 0 24 24">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="modal-title">User Not Found</h2>
+
+      <p class="modal-description">
+        This user doesn't exist. Please register.
+      </p>
+
+      <button (click)="goToRegister()" class="modal-register-btn">
+        Register Now
+      </button>
+    </div>
+  </div>
+</div>
+<div *ngIf="showError" class="error-message">
+  {{ errorMessage }}
+  <button (click)="handleClose()">X</button>
+</div>
+
 </div>
